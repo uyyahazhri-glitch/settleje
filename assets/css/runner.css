@@ -1,0 +1,143 @@
+/* Runner Module extras. Loaded after admin.css, which provides the shell, cards, tables and badges. */
+.welcome-card { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem 2rem; align-items: center; background: linear-gradient(135deg, #fff 0%, var(--sage-light) 140%); }
+.welcome-main { display: flex; align-items: center; gap: 1rem; }
+.welcome-title { margin: 0; font-size: 1.4rem; color: var(--green); }
+.welcome-main .muted { margin: .15rem 0 0; }
+.info-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem 1.5rem; margin: 0; flex: 1 1 420px; }
+.info-list dt, .kv-list dt { font-size: .75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .02em; }
+.info-list dd, .kv-list dd { margin: .15rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
+
+.stat-note { margin: .1rem 0 0; font-size: .75rem; color: var(--muted); }
+.stat-help { margin: -.5rem 0 1.25rem; }
+
+.dash-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.dash-grid .panel { margin-bottom: 0; }
+.dash-grid + .panel, .dash-grid ~ .panel { margin-top: 1.25rem; }
+
+.big-status { display: inline-flex; align-items: center; gap: .6rem; margin: .5rem 0 .25rem; font-size: 1.6rem; font-weight: 800; }
+.big-status .dot { width: 14px; height: 14px; border-radius: 50%; background: currentColor; }
+.big-status.is-online { color: var(--ok); }
+.big-status.is-offline { color: var(--muted); }
+
+.kv-list { display: grid; gap: .65rem; margin: .75rem 0 0; }
+.kv-list > div { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: .55rem; border-bottom: 1px solid var(--border); }
+.kv-list > div:last-child { border-bottom: 0; }
+
+.notice-list { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.notice { display: flex; align-items: center; gap: .65rem; padding: .65rem .9rem; border-radius: 12px; font-size: .92rem; }
+.notice-info { background: var(--sage-light); color: var(--green); }
+.notice-warn { background: #FFF3CF; color: #6B5200; }
+
+.notify-link { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: var(--green); }
+.notify-link:hover { background: var(--sage-light); }
+.notify-count { position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--danger); color: #fff; font-size: .7rem; font-weight: 700; display: grid; place-items: center; }
+
+.data-table.data-table-compact { min-width: 640px; }
+
+@media (max-width: 900px) { .dash-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .data-table.data-table-compact { min-width: 0; } }
+
+/* Availability switch */
+.availability-form { display: flex; align-items: center; gap: .9rem; margin: .5rem 0 .25rem; }
+.availability-form .big-status { margin: 0; }
+.switch { position: relative; width: 64px; height: 36px; flex: none; padding: 0; border: 0; border-radius: 999px; background: #B9C3BE; cursor: pointer; transition: background .15s ease; }
+.switch:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.switch.is-on { background: var(--ok); }
+.switch-knob { position: absolute; top: 4px; left: 4px; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); transition: transform .15s ease; }
+.switch.is-on .switch-knob { transform: translateX(28px); }
+.availability-text { margin: .25rem 0 0; font-weight: 600; color: var(--text); }
+.runner-body [id] { scroll-margin-top: 84px; }
+
+/* Incoming Requests */
+.req-card { display: grid; gap: 1rem; padding: 1.25rem 1.4rem; }
+.req-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.req-top h2 { margin: 0; font-size: 1.15rem; color: var(--green); }
+.req-top p { margin: .15rem 0 0; font-size: .88rem; }
+.req-fee { text-align: right; }
+.req-fee span { display: block; color: var(--muted); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.req-fee strong { color: var(--green); font-size: 1.4rem; }
+.req-info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem 1.25rem; margin: 0; padding-top: 1rem; border-top: 1px solid var(--border); }
+.req-info dt { color: var(--muted); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.req-info dd { margin: .1rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.req-wide { grid-column: 1 / -1; }
+.req-actions { display: flex; gap: .6rem; flex-wrap: wrap; padding-top: 1rem; border-top: 1px solid var(--border); }
+.req-form { margin: 0; }
+.req-actions .btn { min-width: 120px; padding: .65rem 1.2rem; font-size: .95rem; line-height: 1.2; text-align: center; }
+.btn-reject { color: var(--danger); border-color: var(--danger); }
+.btn-reject:hover { background: var(--danger-bg); }
+.req-actions .btn:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 900px) { .req-info { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .req-card { padding: 1rem; } .req-info { grid-template-columns: 1fr; } .req-fee { text-align: left; } .req-form { flex: 1; } .req-actions .btn { width: 100%; } }
+/* Delivery Confirmation on Active Orders */
+.section-title { margin: 1.6rem 0 .75rem; font-size: 1.05rem; color: var(--green); }
+.req-card.is-delivered { background: #FBFCFA; }
+.req-actions form { margin: 0; display: inline-flex; }
+.req-card .fine { margin: .5rem 0 0; font-size: .88rem; }
+@media (max-width: 640px) { .req-actions form { width: 100%; } }
+/* Income Reports */
+.income-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.income-pill { display: inline-block; padding: .5rem 1rem; border: 1.5px solid var(--border); border-radius: 999px; background: #fff; color: var(--text); font-weight: 600; font-size: .92rem; text-decoration: none; cursor: pointer; }
+a.income-pill:hover { border-color: var(--green); }
+.income-pill.is-active { background: var(--green); border-color: var(--green); color: #fff; }
+.income-custom { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .9rem 1.2rem; padding: 1rem 1.25rem; margin-bottom: 1.1rem; }
+.income-custom label { display: grid; gap: .3rem; font-size: .82rem; font-weight: 700; color: var(--muted); margin: 0; }
+.income-custom input[type=date] { padding: .55rem .7rem; border: 1.5px solid var(--border); border-radius: 10px; font: inherit; color: var(--text); background: #fff; }
+.income-period { margin: 0 0 .75rem; }
+.income-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.income-stats .stat-value small { font-size: .85rem; font-weight: 700; color: var(--muted); }
+.income-table td.num, .income-table th.num { text-align: right; }
+.income-table th, .income-table td { font-size: .95rem; }
+@media (max-width: 900px) { .income-stats { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .income-custom { align-items: stretch; } .income-custom label, .income-custom .btn { width: 100%; } .income-custom input[type=date] { width: 100%; } }
+
+/* Subscription page */
+.sub-qr { display: block; max-width: 240px; height: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: .4rem; margin: .4rem 0 1rem; }
+#upload-proof input[type=file] { max-width: 100%; }
+
+/* Notifications: unread / read state (Dashboard list) */
+.notice-summary { margin: .4rem 0 0; font-size: .85rem; }
+.notice-form { margin: 0; width: 100%; }
+.notice-btn { display: flex; align-items: center; gap: .65rem; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.notice-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 8px; }
+
+/* Runner > Feedback (read only) */
+.fb-runner-table td.fb-comment { max-width: 340px; overflow-wrap: anywhere; }
+.fb-runner-table td.fb-stars { white-space: nowrap; color: #e59a00; }
+.summary dd[data-f="rating"] { color: #e59a00; }
+.fb-comment-full { overflow-wrap: anywhere; white-space: normal; }
+
+/* Runner Dashboard: same pattern as the customer dashboard (hero, quick access, account list) */
+.cust-hero { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; padding: 1.75rem 2rem; border-radius: 22px; color: #fff; background: linear-gradient(120deg, var(--green) 0%, #25755C 100%); box-shadow: var(--shadow); }
+.cust-hero::after { content: ""; position: absolute; right: -40px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(244, 201, 93, .22); }
+.cust-hero h1 { margin: .1rem 0 .35rem; color: #fff; font-size: 1.9rem; }
+.cust-hero p { margin: 0; color: var(--sage-light); }
+.cust-hero .cust-eyebrow { color: var(--yellow); font-weight: 700; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .1rem; }
+.cust-hero-art { position: relative; z-index: 1; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 22px; background: rgba(255, 255, 255, .14); color: var(--yellow); flex: none; }
+.cust-hero-art .icon { width: 2.4rem; height: 2.4rem; }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.panel-head .muted { margin: 0; }
+.quick-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .85rem; margin-top: 1rem; }
+.quick-tile { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: 1rem; border: 1.5px solid var(--sage); border-radius: 16px; background: #FBFCFA; text-decoration: none; transition: transform .12s ease, box-shadow .12s ease; }
+.quick-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--green); }
+.quick-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--sage-light); color: var(--green); margin-bottom: .25rem; }
+.quick-tile strong { color: var(--green); font-size: .95rem; }
+.quick-tile small { color: var(--muted); font-size: .78rem; line-height: 1.35; }
+.account-list { display: grid; gap: .6rem; margin: .75rem 0 0; }
+.account-list > div { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: .55rem; border-bottom: 1px solid var(--border); }
+.account-list > div:last-child { border-bottom: 0; }
+.account-list dt { display: flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .02em; }
+.account-list dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.dash-grid ~ .dash-grid, .panel ~ .dash-grid { margin-top: 1.25rem; }
+@media (max-width: 1100px) { .quick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .cust-hero { padding: 1.25rem; } .cust-hero h1 { font-size: 1.5rem; } }
+@media (max-width: 560px) { .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cust-hero-art { display: none; } }
+.page-head:has(+ .cust-hero) { display: none; }   /* the hero already says "Runner Dashboard", like the customer dashboard */
+
+/* Availability panel: fills the panel neatly (the Subscription panel next to it is taller) */
+#availability { display: flex; flex-direction: column; }
+#availability .avail-box { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .35rem; flex: 1 1 auto; margin: 1rem 0; padding: 1.5rem 1rem; border-radius: 18px; background: #F2FAF5; border: 1px solid #DCEBE2; }
+#availability .avail-box.is-offline { background: #F5F6F5; border-color: var(--border); }
+#availability .avail-box .availability-form { display: flex; align-items: center; justify-content: center; gap: .9rem; flex-wrap: wrap; }
+#availability .avail-box .big-status { margin: 0; }
+#availability .avail-box .availability-text { margin: .25rem 0 0; font-weight: 700; color: var(--text); }
+#availability .form-note { margin: 0; padding-top: .75rem; border-top: 1px solid var(--border); }

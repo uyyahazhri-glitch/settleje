@@ -1,0 +1,11 @@
+/* Admin > Feedback Management (read only). Same look as the other admin pages. */
+.fb-filter { grid-template-columns: minmax(220px, 2fr) repeat(2, minmax(130px, 1fr)) auto; }
+@media (max-width: 900px) { .fb-filter { grid-template-columns: 1fr 1fr; } .fb-filter .search-box, .fb-filter .filter-actions { grid-column: 1 / -1; } }
+.fb-stars { letter-spacing: .08em; font-size: 1rem; white-space: nowrap; }
+.fb-stars .on { color: #e59a00; }
+.fb-stars .off { color: #d6dfd9; }
+.fb-none { color: var(--muted); font-size: .88rem; }
+.fb-comment { max-width: 340px; color: var(--text); overflow-wrap: anywhere; }
+.fb-full { margin: .25rem 0 1rem; padding: 1.1rem 1.25rem; border-radius: 14px; background: #f2faf5; border: 1px solid #dcebe2; line-height: 1.6; white-space: normal; overflow-wrap: anywhere; }
+.fb-stats .stat-value small { font-size: .9rem; color: var(--muted); font-weight: 600; }
+.fine { font-size: .85rem; }

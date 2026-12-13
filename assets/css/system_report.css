@@ -1,0 +1,57 @@
+/* System Report module (Customer, Runner and Admin pages). Uses the existing SettleJe colour variables. */
+.sr-form { max-width: 860px; }
+.sr-sub { margin: 1.4rem 0 .6rem; font-size: 1rem; color: var(--green); }
+.sr-readonly { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .9rem 1.25rem; margin: 0 0 1.25rem; padding: 1rem 1.1rem; background: var(--sage-light); border-radius: 12px; }
+.sr-readonly dt { font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; }
+.sr-readonly dd { margin: 0; font-weight: 700; color: var(--green-dark); overflow-wrap: anywhere; }
+.sr-field { margin-bottom: 1.15rem; }
+.sr-field label { display: block; font-weight: 700; margin-bottom: .4rem; color: var(--green-dark); }
+.sr-field .req { color: var(--danger); }
+.sr-field textarea { width: 100%; padding: .7rem .9rem; font: inherit; color: var(--text); background: #fff; border: 1.5px solid var(--border); border-radius: 12px; resize: vertical; }
+.sr-field textarea:focus, .sr-field input[type=file]:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 4px rgba(167, 196, 181, .45); }
+.sr-field textarea.invalid, .sr-field input.invalid { border-color: var(--danger); }
+.sr-field input[type=file] { display: block; width: 100%; padding: .6rem; font: inherit; background: #fff; border: 1.5px dashed var(--sage); border-radius: 12px; }
+.sr-field small.muted { display: block; margin-top: .35rem; }
+.sr-field .field-error { display: block; margin-top: .3rem; color: var(--danger); font-size: .85rem; font-weight: 600; }
+.sr-picked { display: flex; align-items: center; gap: .75rem; margin-top: .6rem; padding: .6rem .8rem; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.sr-picked img { max-width: 96px; max-height: 96px; border-radius: 8px; border: 1px solid var(--border); object-fit: cover; }
+.sr-picked span { font-weight: 600; overflow-wrap: anywhere; }
+.sr-text { overflow-wrap: anywhere; line-height: 1.55; margin: 0 0 .5rem; }
+.sr-proof { margin-bottom: .5rem; }
+.sr-proof-name { font-weight: 700; overflow-wrap: anywhere; margin: 0 0 .5rem; }
+.sr-proof-img { display: block; max-width: min(100%, 420px); max-height: 320px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: .6rem; }
+.sr-proof-links { display: flex; gap: .5rem; flex-wrap: wrap; margin: 0; }
+.sr-reply { padding: .8rem 1rem; margin-bottom: .75rem; border: 1px solid var(--border); border-left: 4px solid var(--yellow); border-radius: 12px; background: #fff; }
+.sr-reply-resolved { border-left-color: var(--green); background: #F4F9F6; }
+.sr-reply-head { display: flex; align-items: center; gap: .6rem; margin: 0 0 .4rem; }
+.sr-filter-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.sr-filter-tabs a { padding: .45rem .9rem; border-radius: 999px; border: 1.5px solid var(--border); color: var(--green); font-weight: 600; font-size: .88rem; text-decoration: none; background: #fff; }
+.sr-filter-tabs a:hover { border-color: var(--green); }
+.sr-filter-tabs a.is-active { background: var(--green); color: #fff; border-color: var(--green); }
+.sr-action-form { margin-top: 1rem; padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: 12px; background: #FBFCFA; }
+.sr-action-form .sr-field { margin-bottom: .9rem; }
+.sr-new-list { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.sr-new-list a { display: flex; align-items: center; gap: .6rem; padding: .6rem .85rem; border-radius: 12px; background: var(--sage-light); color: var(--green); font-weight: 600; text-decoration: none; }
+.sr-new-list a:hover { background: #D7E6DE; }
+tr.sr-unread td { font-weight: 700; }
+/* clickable notices (customer and runner dashboards) */
+.notice .notice-link { display: flex; align-items: center; gap: .65rem; width: 100%; color: inherit; text-decoration: none; }
+.notice .notice-link:hover span { text-decoration: underline; }
+.notice.is-unread { font-weight: 600; box-shadow: inset 4px 0 0 var(--green); }
+.notice.is-read { opacity: .65; font-weight: 400; }
+.notice-new { margin-left: auto; padding: .1rem .5rem; border-radius: 999px; background: var(--danger); color: #fff; font-size: .68rem; font-style: normal; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+/* admin top-bar bell (customer and runner layouts already define .notify-link) */
+.admin-topbar .notify-link { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: var(--green); }
+.admin-topbar .notify-link:hover { background: var(--sage-light); }
+.admin-topbar .notify-count { position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--danger); color: #fff; font-size: .7rem; font-weight: 700; display: grid; place-items: center; }
+@media (max-width: 560px) { .sr-picked { flex-direction: column; align-items: flex-start; } }
+.sr-picked[hidden], .sr-picked img[hidden] { display: none; }
+
+/* My System Report: heading and "+ Create New Report" on one row */
+.page-head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.page-head-row > div:first-child { min-width: 0; }
+.page-head-action { flex: 0 0 auto; padding-top: .2rem; }
+.page-head-action .btn, .sr-head-row .btn { white-space: nowrap; }
+.sr-head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; }
+.sr-head-row .page-head { margin-bottom: 0; min-width: 0; }
+@media (max-width: 420px) { .page-head-action .btn, .sr-head-row .btn { padding-inline: .8rem; font-size: .85rem; } .page-head-row h1, .sr-head-row h1 { font-size: 1.4rem; } }

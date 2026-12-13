@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48" role="img" aria-label="SettleJe">
+  <rect width="48" height="48" rx="14" fill="#164B3B"/>
+  <path d="M24 9c-6.1 0-11 4.7-11 10.6C13 27.3 24 39 24 39s11-11.7 11-19.4C35 13.7 30.1 9 24 9z" fill="#FAFAF7"/>
+  <path d="M18.5 19.5l4 4 7-7.5" fill="none" stroke="#164B3B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="37" cy="11" r="4" fill="#F4C95D"/>
+  <text x="58" y="33" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#164B3B">Settle<tspan fill="#D9A62E">Je</tspan></text>
+</svg>

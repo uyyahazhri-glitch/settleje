@@ -1,0 +1,116 @@
+/* Order chatbox (shared by the Customer and Runner modules). Uses the variables from admin.css. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.chat-shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 1.1rem; align-items: start; }
+.chat-shell > .panel { margin-bottom: 0; }
+.chat-list { padding: 1rem; }
+.chat-list-title { margin: 0 0 .6rem; font-size: 1rem; color: var(--green); }
+.chat-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; max-height: 62vh; overflow-y: auto; }
+.chat-list-empty { margin: 0; font-size: .9rem; }
+.chat-item { display: flex; align-items: center; gap: .65rem; padding: .6rem; border-radius: 12px; text-decoration: none; color: var(--text); border: 1px solid transparent; }
+.chat-item:hover { background: var(--sage-light); }
+.chat-item.is-active { background: var(--sage-light); border-color: var(--sage); }
+.chat-item-body { flex: 1; min-width: 0; display: grid; }
+.chat-item-body strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-item-body small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-item-meta { display: grid; justify-items: end; gap: .25rem; color: var(--muted); font-size: .75rem; white-space: nowrap; }
+.chat-unread { background: var(--green); color: #fff; border-radius: 999px; min-width: 20px; padding: 0 6px; text-align: center; font-weight: 700; font-size: .72rem; line-height: 20px; }
+.chat-avatar { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; flex: none; font-weight: 800; color: var(--green); background: var(--sage-light); border: 2px solid var(--sage); }
+.chat-avatar.sm { width: 38px; height: 38px; font-size: .85rem; }
+.chat-main { padding: 0; display: flex; flex-direction: column; overflow: hidden; min-height: 420px; }
+.chat-head { display: flex; align-items: center; gap: .85rem; padding: .9rem 1.1rem; border-bottom: 1px solid var(--border); }
+.chat-head h2 { margin: 0; font-size: 1.1rem; color: var(--green); overflow-wrap: anywhere; }
+.chat-head p { margin: .15rem 0 0; font-size: .85rem; }
+.chat-messages { flex: 1; height: 52vh; min-height: 280px; overflow-y: auto; padding: 1rem 1.1rem; background: #F7FAF8; display: flex; flex-direction: column; gap: .65rem; }
+.chat-empty { margin: auto; color: var(--muted); text-align: center; }
+.msg { display: flex; flex-direction: column; max-width: 78%; gap: .15rem; }
+.msg.mine { align-self: flex-end; align-items: flex-end; }
+.msg.theirs { align-self: flex-start; align-items: flex-start; }
+.msg-who { font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.bubble { padding: .6rem .85rem; border-radius: 16px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+.msg.mine .bubble { background: var(--green); color: #fff; border-bottom-right-radius: 4px; }
+.msg.theirs .bubble { background: #fff; color: var(--text); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+.msg-time { font-size: .72rem; color: var(--muted); }
+.chat-error { margin: 0; padding: .5rem 1.1rem; background: #FDECEC; color: #9B2C2C; font-size: .88rem; }
+.chat-form { display: flex; gap: .65rem; padding: .85rem 1.1rem; border-top: 1px solid var(--border); background: #fff; align-items: flex-end; }
+.chat-form textarea { flex: 1; resize: none; font: inherit; padding: .6rem .8rem; border: 1.5px solid var(--border); border-radius: 12px; max-height: 140px; }
+.chat-form textarea:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 4px rgba(167, 196, 181, .45); }
+.chat-none { margin: auto; padding: 3rem 1rem; }
+
+@media (max-width: 900px) {
+  .chat-shell { grid-template-columns: 1fr; }
+  .chat-list ul { max-height: 190px; }
+  .msg { max-width: 90%; }
+  .chat-messages { height: 48vh; }
+}
+
+/* the hidden attribute must win over component display rules (badge, error line, empty text, panel) */
+.chat-error[hidden], .chat-empty[hidden], .chat-closed[hidden], .chat-form[hidden] { display: none !important; }
+
+.order-card { border-bottom: 1px solid var(--border); padding: .7rem 1.1rem; background: #fff; }
+.order-card summary { cursor: pointer; font-weight: 700; color: var(--green); }
+.chat-closed { margin: 0; padding: .75rem 1.1rem; border-top: 1px solid var(--border); background: #FAFAF9; text-align: center; }
+.chat-item-meta .status-badge { white-space: nowrap; }
+
+/* Order details lists (review page, chat order card) - shared so Runner pages get them too */
+.summary { display: grid; gap: .55rem; margin: 0; }
+.summary > div { display: grid; grid-template-columns: 190px 1fr; gap: 1rem; }
+.summary dt { color: var(--muted); font-weight: 600; }
+.summary dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.summary dd small { display: block; font-weight: 400; margin-top: .15rem; }
+.summary.money .total { border-top: 2px solid var(--border); padding-top: .7rem; font-size: 1.15rem; }
+.summary.money .total dd { color: var(--green); font-weight: 800; }
+.summary.compact { gap: .3rem; font-size: .88rem; margin-top: .6rem; }
+.summary.compact > div { grid-template-columns: 110px 1fr; gap: .6rem; }
+@media (max-width: 640px) { .summary:not(.compact) > div { grid-template-columns: 1fr; gap: .1rem; } }
+
+/* Payment arrangement inside the chat */
+.pay-strip { padding: .7rem 1.1rem; border-bottom: 1px solid var(--border); background: #fff; display: grid; gap: .5rem; }
+.pay-line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.pay-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.pay-hint { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.pay-file { display: inline-flex; }
+.pay-info { margin: 0; font-size: .85rem; }
+.pay-info:empty { display: none; }
+.pay-bank { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; padding: .75rem; border: 1px solid var(--border); border-radius: 12px; background: #F7FAF8; }
+.pay-bank[hidden] { display: none !important; }
+.pay-field { display: grid; gap: .2rem; font-size: .82rem; font-weight: 700; color: var(--muted); }
+.pay-field input { font: inherit; padding: .5rem .65rem; border: 1.5px solid var(--border); border-radius: 10px; color: var(--text); }
+.pay-field input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(167, 196, 181, .45); }
+.pay-bank-actions { grid-column: 1 / -1; display: flex; gap: .5rem; }
+.btn-reject { color: var(--danger); border-color: var(--danger); }
+.btn-reject:hover { background: var(--danger-bg); }
+.bubble-image { padding: .35rem; display: grid; gap: .25rem; white-space: normal; }
+.bubble-image img { display: block; max-width: 260px; max-height: 300px; width: 100%; height: auto; border-radius: 10px; background: #fff; }
+.img-label { font-size: .78rem; opacity: .85; }
+.bubble-bank { white-space: normal; min-width: 220px; }
+.bubble-bank dl { margin: .4rem 0 0; display: grid; gap: .3rem; }
+.bubble-bank dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .03em; opacity: .8; }
+.bubble-bank dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; user-select: all; }
+.msg.notice { align-self: center; align-items: center; max-width: 92%; text-align: center; }
+.notice-text { padding: .45rem .8rem; border-radius: 999px; background: var(--sage-light); color: var(--green); font-size: .88rem; font-weight: 600; overflow-wrap: anywhere; }
+.msg.notice.tone-paid .notice-text { background: var(--ok-soft, #E3F3EA); color: var(--ok); }
+.msg.notice.tone-rejected .notice-text { background: #FDECEC; color: #9B2C2C; }
+@media (max-width: 640px) { .pay-bank { grid-template-columns: 1fr; } .bubble-image img { max-width: 100%; } }
+/* Payment preference card (written by the server when the order is confirmed; it is a preference, not a payment) */
+.pref-card { display: grid; gap: .1rem; padding: .55rem .95rem; border-radius: 12px; background: #fff; border: 1.5px solid var(--green); color: var(--green); text-align: center; overflow-wrap: anywhere; }
+.pref-title { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+.pref-line { font-size: .95rem; font-weight: 700; }
+
+/* Item cost: price summary card in the chat + the runner's price entry in the payment strip */
+.price-card { display: grid; gap: .35rem; justify-items: center; padding: .8rem 1.1rem; border-radius: 14px; background: #fff; border: 1.5px solid var(--green); color: var(--text); text-align: center; min-width: min(300px, 86vw); overflow-wrap: anywhere; }
+.price-title { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--green); }
+.price-order { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.price-lines { margin: .1rem 0; display: grid; gap: .25rem; width: 100%; text-align: left; font-size: .95rem; }
+.price-lines > div { display: flex; justify-content: space-between; gap: 1rem; }
+.price-lines dt { color: var(--muted); }
+.price-lines dd { margin: 0; font-weight: 700; }
+.price-lines .price-total { border-top: 1.5px solid var(--border); padding-top: .35rem; font-size: 1.05rem; }
+.price-lines .price-total dd, .price-lines .price-total dt { color: var(--green); font-weight: 800; }
+.price-badge { letter-spacing: .04em; }
+.price-text { font-size: .88rem; color: var(--text); }
+.price-note { font-size: .82rem; font-weight: 700; color: #8A6A00; }
+.msg.notice.tone-revision .notice-text { background: #FFF3CF; color: #8A6A00; }
+.pay-cost { margin: 0; font-size: .9rem; display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: center; }
+.pay-cost-form { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem; }
+.pay-cost-form .pay-field { min-width: 180px; }
+.pay-paused { margin: 0; padding: .45rem .8rem; border-radius: 10px; background: #FFF3CF; color: #8A6A00; font-size: .88rem; font-weight: 600; }
